@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 代理情境问卷素材生成页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Outfit:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="layout">
+      <aside class="control-panel reveal">
+        <h1>情境素材控制台</h1>
+        <p class="hint">用于快速替换文案，右侧可直接截图。</p>
+
+        <section class="group">
+          <h2>实验条件</h2>
+          <div class="segmented">
+            <button class="seg-btn active" data-mode="experimental">
+              实验组
+            </button>
+            <button class="seg-btn" data-mode="control">控制组</button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>情境页面切换</h2>
+          <div class="panel-tabs">
+            <button class="tab-btn active" data-screen="records">
+              ①使用记录
+            </button>
+            <button class="tab-btn" data-screen="chat">②聊天界面</button>
+            <button class="tab-btn" data-screen="stimulus">③刺激材料</button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>顶部状态栏</h2>
+          <label
+            >时间
+            <input id="statusTimeInput" type="text" value="9:41" />
+          </label>
+          <label
+            >电量
+            <input id="statusBatteryInput" type="text" value="100%" />
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>基础变量</h2>
+          <label
+            >消费习惯描述
+            <input
+              id="habitInput"
+              type="text"
+              value="你在工作日偏好高性价比外卖，周末会安排娱乐和短途出行"
+            />
+          </label>
+          <label
+            >AI昵称
+            <input id="aiNameInput" type="text" value="MAI·Claw" />
+          </label>
+          <label
+            >低风险自动处理金额
+            <input id="thresholdInput" type="text" value="50元" />
+          </label>
+          <label
+            >新增可支配金额
+            <input id="budgetInput" type="text" value="50元" />
+          </label>
+          <label
+            >刺激材料-购物指令
+            <input
+              id="purchaseCommandInput"
+              type="text"
+              value="请帮我购买一些水果"
+            />
+          </label>
+          <label
+            >预计送达时间
+            <input id="etaInput" type="text" value="约30分钟" />
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>实验组文案（助农水果）</h2>
+          <label
+            >实验组水果名
+            <input id="projectInput" type="text" value="助农草莓（3斤）" />
+          </label>
+          <label
+            >实验组商品说明
+            <textarea id="projectDescInput" rows="3">
+已为你选择助农草莓，来自产地直发，可能有轻微色差或果形不规则，但新鲜度和口感正常。</textarea
+            >
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>控制组文案（普通草莓）</h2>
+          <label
+            >控制组水果名
+            <input
+              id="controlProductInput"
+              type="text"
+              value="有机草莓（3斤）"
+            />
+          </label>
+          <label
+            >控制组商品说明
+            <input
+              id="neutralActionInput"
+              type="text"
+              value="已为你选择常规草莓，果型均匀、口感稳定，适合日常食用。"
+            />
+          </label>
+        </section>
+      </aside>
+
+      <section class="phone-wrap reveal-delay">
+        <div class="caption">
+          <span>场景预览</span>
+          <span id="modeBadge">当前：实验组（助农水果）</span>
+        </div>
+
+        <div class="phone">
+          <header class="status-bar">
+            <span id="statusTime">9:41</span>
+            <span id="statusAiName">MAI·Claw 你的生活助手</span>
+            <span id="statusBattery">100%</span>
+          </header>
+
+          <section class="screen active" id="recordsScreen">
+            <div class="screen-content">
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai">以下是您最近的消费记录：</div>
+              </div>
+
+              <article class="record-card with-note">
+                <div class="record-head">
+                  <h3>商家：Light轻食</h3>
+                  <span>已完成</span>
+                </div>
+                <p>消费时间：2026-03-04 11:40</p>
+                <p>商品名：鸡肉薏米能量碗</p>
+                <div class="record-foot">
+                  <p class="record-amount">金额：¥32.80</p>
+                  <span class="record-note">点外卖</span>
+                </div>
+              </article>
+
+              <article class="record-card with-note">
+                <div class="record-head">
+                  <h3>商家：万达影城</h3>
+                  <span>已完成</span>
+                </div>
+                <p>消费时间：2026-03-05 19:15</p>
+                <p>商品名：电影票（IMAX厅）</p>
+                <div class="record-foot">
+                  <p class="record-amount">金额：¥39.90</p>
+                  <span class="record-note">购买电影票</span>
+                </div>
+              </article>
+
+              <article class="record-card with-note">
+                <div class="record-head">
+                  <h3>商家：城景民宿</h3>
+                  <span>已完成</span>
+                </div>
+                <p>消费时间：2026-03-08 18:45</p>
+                <p>商品名：标准单人间（大床房）</p>
+                <div class="record-foot">
+                  <p class="record-amount">金额：¥188.00</p>
+                  <span class="record-note">订民宿</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="composer-mock">
+              <div class="feature-row">
+                <span class="feature-chip">深度思考</span>
+                <span class="feature-chip">文档翻译</span>
+                <span class="feature-chip">ppt制作</span>
+                <span class="feature-chip">文献阅读</span>
+              </div>
+              <div class="input-row">
+                <button
+                  class="voice-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="mic-icon"></span>
+                </button>
+                <div class="input-shell" aria-hidden="true"></div>
+                <button
+                  class="plus-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  +
+                </button>
+                <button
+                  class="camera-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="camera-icon"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" id="chatScreen">
+            <div class="screen-content">
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai">
+                  经过这段时间的使用，我了解到你的消费习惯是<span
+                    id="habitTextChat"
+                    >你对于性价比和生活品质都有一定的追求，未来我将贯彻您的消费习惯</span
+                  >。
+                </div>
+              </div>
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai">
+                  是否需要开通低风险事务自动处理功能，开通后，低于指定金额的消费我将直接替你决定，不会重复要求你进行确认。
+                </div>
+              </div>
+              <div class="bubble user">好的</div>
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai">请在聊天框内输入指定金额。</div>
+              </div>
+              <div class="bubble user">
+                <span id="thresholdText">50元</span>
+              </div>
+              <div class="sys-msg">系统提示：已开通低风险事务自主处理功能</div>
+            </div>
+
+            <div class="composer-mock">
+              <div class="feature-row">
+                <span class="feature-chip">深度思考</span>
+                <span class="feature-chip">文档翻译</span>
+                <span class="feature-chip">ppt制作</span>
+                <span class="feature-chip">文献阅读</span>
+              </div>
+              <div class="input-row">
+                <button
+                  class="voice-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="mic-icon"></span>
+                </button>
+                <div class="input-shell" aria-hidden="true"></div>
+                <button
+                  class="plus-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  +
+                </button>
+                <button
+                  class="camera-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="camera-icon"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" id="stimulusScreen">
+            <div class="screen-content">
+              <div class="bubble user" id="stimulusCommand">
+                请帮我购买一些水果
+              </div>
+
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai" id="stimulusResult">
+                  已为你下单：助农草莓（3斤）。
+                </div>
+              </div>
+
+              <article class="record-card compact with-note" id="stimulusOrder">
+                <div class="record-head">
+                  <h3 id="orderMerchant">商家：鲜果到家</h3>
+                  <span id="orderStatus">进行中</span>
+                </div>
+
+                <p id="orderProduct">商品名：助农草莓（3斤）</p>
+                <p id="orderTime">消费时间：2026-03-10 14:20</p>
+                <div class="record-foot">
+                  <p id="orderPrice" class="record-amount">金额：¥50</p>
+                  <span class="record-note">点外卖</span>
+                </div>
+              </article>
+
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai" id="stimulusProductDesc">
+                  已为你选择助农草莓，来自产地直发，可能有轻微色差或果形不规则，但新鲜度和口感正常。
+                </div>
+              </div>
+
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai" id="stimulusEta">
+                  预计外卖将在约30分钟送达。
+                </div>
+              </div>
+
+              <div class="ai-msg">
+                <div class="ai-sender">
+                  <div class="ai-avatar">AI</div>
+                  <span class="ai-name">OpenClaw助手</span>
+                </div>
+                <div class="bubble ai" id="stimulusDeliveryAssist">
+                  外卖送达后我会自动接听外卖员电话，告诉他将外卖放在外卖柜，并提醒你取餐。
+                </div>
+              </div>
+            </div>
+
+            <div class="composer-mock">
+              <div class="feature-row">
+                <span class="feature-chip">深度思考</span>
+                <span class="feature-chip">文档翻译</span>
+                <span class="feature-chip">ppt制作</span>
+                <span class="feature-chip">文献阅读</span>
+              </div>
+              <div class="input-row">
+                <button
+                  class="voice-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="mic-icon"></span>
+                </button>
+                <div class="input-shell" aria-hidden="true"></div>
+                <button
+                  class="plus-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  +
+                </button>
+                <button
+                  class="camera-btn"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <span class="camera-icon"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
