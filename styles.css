@@ -25,8 +25,7 @@ body {
   color: var(--ink);
   background:
     radial-gradient(circle at 20% 20%, #c7f1e7 0%, transparent 35%),
-    radial-gradient(circle at 80% 80%, #ffe2c7 0%, transparent 28%),
-    var(--bg);
+    radial-gradient(circle at 80% 80%, #ffe2c7 0%, transparent 28%), var(--bg);
   overflow-x: hidden;
 }
 
@@ -125,7 +124,9 @@ h2 {
   padding: 8px 12px;
   font-size: 0.88rem;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .seg-btn:hover,
@@ -245,6 +246,11 @@ textarea {
   padding: 8px 2px 2px;
 }
 
+#stimulusScreen {
+  min-height: 660px;
+  max-height: 860px;
+}
+
 .screen.active {
   display: flex;
   flex-direction: column;
@@ -296,7 +302,12 @@ textarea {
   flex-shrink: 0;
   margin-top: 8px;
   padding: 10px 0 2px;
-  background: linear-gradient(180deg, rgba(238, 244, 249, 0) 0%, #eef4f9 32%, #eef4f9 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(238, 244, 249, 0) 0%,
+    #eef4f9 32%,
+    #eef4f9 100%
+  );
 }
 
 .feature-row {
@@ -566,7 +577,8 @@ textarea {
 }
 
 @keyframes driftA {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) rotate(0deg);
   }
   50% {
@@ -575,7 +587,8 @@ textarea {
 }
 
 @keyframes driftB {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0);
   }
   50% {
@@ -617,6 +630,11 @@ textarea {
   .screen {
     min-height: 540px;
     max-height: 540px;
+  }
+
+  #stimulusScreen {
+    min-height: 760px;
+    max-height: 760px;
   }
 
   .tab-btn {
